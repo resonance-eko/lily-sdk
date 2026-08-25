@@ -25,7 +25,12 @@
   "type": "module",
   "sideEffects": false,
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "packageManager": "npm@10.8.2",
+  "publishConfig": {
+    "access": "public"
   },
   "files": [
     "dist",
@@ -38,8 +43,10 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
+      "browser": "./dist/browser/index.js",
       "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "require": "./dist/index.cjs",
+      "default": "./dist/index.cjs"
     },
     "./config": {
       "types": "./dist/config.d.ts",
@@ -77,8 +84,13 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run --coverage",
+    "test:unit": "vitest run",
     "test:watch": "vitest",
     "example": "tsx examples/quickstart.ts",
+    "build:browser": "tsup --config tsup.config.ts --config-name browserConfig",
+    "build:minified": "tsup --minify",
+    "smoke:dist": "node -e \"require('./dist/index.cjs')\" && node --input-type=module -e \"import('./dist/index.js')\"",
+    "api-report": "tsc --project tsconfig.json --declaration --emitDeclarationOnly --outDir dist/api-report",
     "prepublishOnly": "npm run clean && npm run build && npm run test"
   },
   "devDependencies": {
